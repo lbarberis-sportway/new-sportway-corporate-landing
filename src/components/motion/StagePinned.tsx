@@ -75,10 +75,12 @@ export function StagePinned({
   slides,
   label,
   height = "h-[350vh]",
+  id,
 }: {
   slides: StageSlide[];
   label?: string;
   height?: string;
+  id?: string;
 }) {
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
@@ -90,7 +92,7 @@ export function StagePinned({
 
   if (reduced || slides.length === 0) {
     return (
-      <section aria-label={label ?? "Sezione"}>
+      <section id={id} aria-label={label ?? "Sezione"}>
         {slides.map((r) => (
           <div
             key={r.title}
@@ -106,7 +108,7 @@ export function StagePinned({
   }
 
   return (
-    <section ref={ref} aria-label={label ?? "Sezione"} className={`relative ${height}`}>
+    <section ref={ref} id={id} aria-label={label ?? "Sezione"} className={`relative ${height}`}>
       <div className="sticky top-0 h-screen overflow-hidden">
         {label && (
           <p className="absolute top-24 left-5 z-10 m-0 text-[17px] font-medium text-white mix-blend-difference md:left-14">

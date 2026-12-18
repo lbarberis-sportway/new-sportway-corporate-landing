@@ -47,7 +47,7 @@ export default function HomePage() {
       />
 
       {/* Reparti â€” sezione pinned con crossfade guidato dallo scroll */}
-      <StagePinned slides={reparti} label="I reparti Sportway" />
+      <StagePinned slides={reparti} label="I reparti Sportway" id="reparti" />
 
       {/* Staff â€” reveal parola per parola */}
       <section className="px-5 pt-44 pb-36 md:px-14">
