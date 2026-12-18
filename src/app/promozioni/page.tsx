@@ -2,6 +2,9 @@ import { Hero } from "@/components/Hero";
 import { Button } from "@/components/ui/Button";
 import { Bands } from "@/components/motion/Bands";
 import { Entry } from "@/components/motion/Entry";
+import { sanityFetch } from "@/sanity/lib/fetch";
+import { PROMOTIONS_QUERY } from "@/sanity/lib/queries";
+import { promoCard } from "@/sanity/lib/mappe";
 
 export const metadata = {
   title: "Promozioni",
@@ -10,42 +13,9 @@ export const metadata = {
 
 const chips = ["Tutte", "Montagna", "Ciclismo", "Tennis", "Running", "Urban"];
 
-const promos = [
-  {
-    brand: "Montagna · Sci e scarponi",
-    pct: "-35%",
-    title: "Passione Neve",
-    validita: "Dal 09/11 al 31/01/2027",
-    href: "https://sportway.it/promozioni/passione-neve/",
-    bg: "#1E2735", fg: "#ffffff", big: true,
-  },
-  {
-    brand: "Capispalla · Tutti i reparti",
-    pct: "-20%",
-    title: "Weekend Sportway",
-    validita: "31/10 – 01/11/2026",
-    href: "https://sportway.it/promozioni/weekend-sportway-20-capispalla/",
-    bg: "#ED1C24", fg: "#ffffff",
-  },
-  {
-    brand: "Tessile e calzature",
-    pct: "-20%",
-    title: "Shopping Night 2026",
-    validita: "29/07/2026",
-    href: "https://sportway.it/promozioni/shopping-night-2026/",
-    bg: "#D5DBE4", fg: "#1E2735",
-  },
-  {
-    brand: "Sportway Card",
-    pct: "-30%",
-    title: "Arrivano le offerte",
-    validita: "30/06 – 03/07/2026",
-    href: "https://sportway.it/promozioni/arrivano-le-offerte-con-sportway-card/",
-    bg: "#ffffff", fg: "#1E2735",
-  },
-];
+export default async function PromozioniPage() {
+  const promos = (await sanityFetch({ query: PROMOTIONS_QUERY, tags: ["promozioni"] })).map(promoCard);
 
-export default function PromozioniPage() {
   return (
     <main>
       <Hero
@@ -72,9 +42,10 @@ export default function PromozioniPage() {
           </div>
         </div>
         <div className="grid gap-8 md:grid-cols-3">
-          {promos.map((p, i) => (
+          {promos.length === 0 && <p className="text-lg text-steel">Nessuna promozione in corso.</p>}
+          {promos.map((p) => (
             <Entry
-              key={i}
+              key={p._id}
               style={{ backgroundColor: p.bg, color: p.fg }}
               className={p.big ? "md:col-span-2 md:row-span-2 flex min-h-[420px] flex-col justify-between p-10" : "flex min-h-[240px] flex-col justify-between p-10"}
             >
