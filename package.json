@@ -10,10 +10,12 @@
   },
   "dependencies": {
     "clsx": "^2.1.1",
+    "groq": "^7.1.0",
     "motion": "^14.8.0",
     "next": "16.5.3",
-    "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "next-sanity": "^13.5.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "^4",

@@ -14,6 +14,9 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Design mockup esportati da Claude Design: solo riferimento, non codice
     "design/**",
+    // Tipi generati da Sanity TypeGen e Studio (configurazione separata)
+    "src/sanity.types.ts",
+    "studio/**",
   ]),
 ]);
 
