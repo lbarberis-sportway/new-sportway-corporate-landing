@@ -1,4 +1,4 @@
-import { revalidateTag } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { type NextRequest, NextResponse } from "next/server";
 import { parseBody } from "next-sanity/webhook";
 
@@ -19,8 +19,14 @@ export async function POST(req: NextRequest) {
       return new Response("Missing _type", { status: 400 });
     }
 
-    if (body._type === "event") revalidateTag("eventi", "max");
-    if (body._type === "promotion") revalidateTag("promozioni", "max");
+    if (body._type === "event") {
+      revalidateTag("eventi", "max");
+      revalidatePath("/eventi");
+    }
+    if (body._type === "promotion") {
+      revalidateTag("promozioni", "max");
+      revalidatePath("/promozioni");
+    }
 
     return NextResponse.json({ revalidated: body._type });
   } catch (err) {
