@@ -45,7 +45,7 @@ export function StoreCards({
               </div>
               <div>
                 <b className="mb-2 block">{n.telefono ? "Telefono" : "Contatti"}</b>
-                {n.telefono ?? "[Telefono]"}
+                {n.telefono ?? "Su richiesta in negozio"}
               </div>
             </div>
             <div className="mt-9 flex flex-wrap gap-3">

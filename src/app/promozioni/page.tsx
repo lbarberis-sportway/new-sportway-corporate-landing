@@ -11,10 +11,38 @@ export const metadata = {
 const chips = ["Tutte", "Montagna", "Ciclismo", "Tennis", "Running", "Urban"];
 
 const promos = [
-  { brand: "[Marchio]", pct: "-30%", bg: "#1E2735", fg: "#ffffff", big: true },
-  { brand: "[Marchio]", pct: "-XX%", bg: "#ED1C24", fg: "#ffffff" },
-  { brand: "[Marchio]", pct: "-XX%", bg: "#D5DBE4", fg: "#1E2735" },
-  { brand: "[Marchio]", pct: "-XX%", bg: "#ffffff", fg: "#1E2735" },
+  {
+    brand: "Montagna · Sci e scarponi",
+    pct: "-35%",
+    title: "Passione Neve",
+    validita: "Dal 09/11 al 31/01/2027",
+    href: "https://sportway.it/promozioni/passione-neve/",
+    bg: "#1E2735", fg: "#ffffff", big: true,
+  },
+  {
+    brand: "Capispalla · Tutti i reparti",
+    pct: "-20%",
+    title: "Weekend Sportway",
+    validita: "31/10 – 01/11/2026",
+    href: "https://sportway.it/promozioni/weekend-sportway-20-capispalla/",
+    bg: "#ED1C24", fg: "#ffffff",
+  },
+  {
+    brand: "Tessile e calzature",
+    pct: "-20%",
+    title: "Shopping Night 2026",
+    validita: "29/07/2026",
+    href: "https://sportway.it/promozioni/shopping-night-2026/",
+    bg: "#D5DBE4", fg: "#1E2735",
+  },
+  {
+    brand: "Sportway Card",
+    pct: "-30%",
+    title: "Arrivano le offerte",
+    validita: "30/06 – 03/07/2026",
+    href: "https://sportway.it/promozioni/arrivano-le-offerte-con-sportway-card/",
+    bg: "#ffffff", fg: "#1E2735",
+  },
 ];
 
 export default function PromozioniPage() {
@@ -53,9 +81,9 @@ export default function PromozioniPage() {
               <span className="text-lg">{p.brand}</span>
               <div>
                 <div className="dp text-[clamp(60px,7vw,110px)]">{p.pct}</div>
-                <h3 className="mt-5 mb-2 text-2xl font-semibold leading-[1.15]">[Titolo promozione]</h3>
-                <p className="text-base">[Valida fino al]</p>
-                <a href="#" className="mt-4 inline-block font-semibold underline underline-offset-4">Scopri l’offerta</a>
+                <h3 className="mt-5 mb-2 text-2xl font-semibold leading-[1.15]">{p.title}</h3>
+                <p className="text-base">{p.validita}</p>
+                <a href={p.href} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block font-semibold underline underline-offset-4">Scopri l’offerta</a>
               </div>
             </Entry>
           ))}

@@ -7,6 +7,9 @@ export type FeaturedEvent = {
   label: string;
   title: string[];
   cta: string;
+  data: string;
+  luogo: string;
+  posti: string;
   bg: string;
   fg: string;
 };
@@ -93,9 +96,9 @@ function EventCard({ event }: { event: FeaturedEvent }) {
           ))}
         </h2>
         <div className="grid gap-6 text-[17px] leading-[1.4] md:grid-cols-3">
-          <div><b className="mb-2 block">Data</b><span>[Data]</span></div>
-          <div><b className="mb-2 block">Luogo</b><span>[Luogo]</span></div>
-          <div><b className="mb-2 block">Posti</b><span>[Posti]</span></div>
+          <div><b className="mb-2 block">Data</b><span>{event.data}</span></div>
+          <div><b className="mb-2 block">Luogo</b><span>{event.luogo}</span></div>
+          <div><b className="mb-2 block">Posti</b><span>{event.posti}</span></div>
         </div>
       </div>
     </article>

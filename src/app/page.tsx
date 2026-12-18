@@ -4,6 +4,7 @@ import { StagePinned, type StageSlide } from "@/components/motion/StagePinned";
 import { WordReveal } from "@/components/motion/WordReveal";
 import { StickyCards, type StickyCard } from "@/components/motion/StickyCards";
 import { SlideIn } from "@/components/motion/SlideIn";
+import { negozi } from "@/content/negozi";
 
 const reparti: StageSlide[] = [
   { title: "Montagna", text: "Sci, alpinismo e freeride. Attrezzatura tecnica e sicurezza, con Ortovox.", bg: "#2F3A4B", fg: "#ffffff" },
@@ -13,17 +14,23 @@ const reparti: StageSlide[] = [
   { title: "Urban", text: "Sportwear dei migliori marchi, per la cittÃ .", bg: "#F3F4F6", fg: "#1E2735" },
 ];
 
+const sottotitolo = (id: string) => {
+  const n = negozi.find((x) => x.id === id);
+  if (!n) return "";
+  return `${n.indirizzo[0].replace(/,$/, "")} · ${n.orari[n.orari.length - 1]}`;
+};
+
 const stores: StickyCard[] = [
   {
-    tag: "Megastore", title: "Gravellona Toce", sub: "[Indirizzo e orari]", href: "/negozi#gravellona",
+    tag: "Megastore", title: "Gravellona Toce", sub: sottotitolo("gravellona"), href: "/negozi#gravellona",
     bg: "#1E2735", fg: "#ffffff", tagColor: "#D5DBE4", subColor: "#D5DBE4",
   },
   {
-    tag: "Megastore", title: "Novara Pernate", sub: "[Indirizzo e orari]", href: "/negozi#novara",
+    tag: "Megastore", title: "Novara Pernate", sub: sottotitolo("novara"), href: "/negozi#novara",
     bg: "#ED1C24", fg: "#ffffff", tagColor: "#ffffff", subColor: "#ffffff",
   },
   {
-    tag: "Megastore", title: "Doccio", sub: "[Indirizzo e orari]", href: "/negozi#doccio",
+    tag: "Megastore", title: "Doccio", sub: sottotitolo("doccio"), href: "/negozi#doccio",
     bg: "#D5DBE4", fg: "#1E2735", tagColor: "#1E2735", subColor: "#1E2735",
   },
 ];
