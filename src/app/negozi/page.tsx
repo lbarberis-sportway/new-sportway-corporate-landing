@@ -23,8 +23,8 @@ export default function NegoziPage() {
         <StoreCards negozi={negozi} layout="full" />
       </section>
 
-      <CtaSection title="Non riesci a passare?" actions={<Button href="/contatti">Scrivi all’assistenza</Button>}>
-        Ordina dal sito e ricevi a casa. Per consigli sull’attrezzatura
+      <CtaSection title="Hai bisogno di aiuto?" actions={<Button href="/contatti">Scrivi all’assistenza</Button>}>
+        Per consigli sull’attrezzatura
         scrivi all’assistenza: assistenza@sportway.net.
       </CtaSection>
     </main>
