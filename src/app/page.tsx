@@ -11,7 +11,7 @@ const reparti: StageSlide[] = [
   { title: "Ciclismo", text: "Abbigliamento tecnico e accessori per strada, gravel e ogni uscita.", bg: "#ED1C24", fg: "#ffffff" },
   { title: "Tennis", text: "Racchette, corde e abbigliamento, con il circuito Head.", bg: "#D5DBE4", fg: "#1E2735" },
   { title: "Running", text: "Scarpe scelte sul tuo passo, non sul catalogo.", bg: "#4B5A72", fg: "#ffffff" },
-  { title: "Urban", text: "Sportwear dei migliori marchi, per la cittÃ .", bg: "#F3F4F6", fg: "#1E2735" },
+  { title: "Urban", text: "Sportwear dei migliori marchi, per la città.", bg: "#F3F4F6", fg: "#1E2735" },
 ];
 
 const sottotitolo = (id: string) => {
@@ -53,23 +53,23 @@ export default function HomePage() {
         }
       />
 
-      {/* Reparti â€” sezione pinned con crossfade guidato dallo scroll */}
+      {/* Reparti — sezione pinned con crossfade guidato dallo scroll */}
       <StagePinned slides={reparti} label="I reparti Sportway" id="reparti" />
 
-      {/* Staff â€” reveal parola per parola */}
+      {/* Staff — reveal parola per parola */}
       <section className="px-5 pt-44 pb-36 md:px-14">
         <WordReveal
-          text="Lo staff pratica gli sport che vende. Per questo sa consigliarti lâ€™attrezzatura giusta, dalla prima uscita alla centesima."
+          text="Lo staff pratica gli sport che vende. Per questo sa consigliarti l’attrezzatura giusta, dalla prima uscita alla centesima."
           className="max-w-[1120px] text-[clamp(40px,5.4vw,76px)] font-semibold leading-[1.08] [letter-spacing:-0.025em]"
         />
         <div className="mt-28 grid gap-10 border-t-[1.5px] border-lake pt-9 md:grid-cols-3">
           <div><b className="dp block text-9xl md:text-[150px]">3</b></div>
           <div><b className="dp block text-[150px] leading-[0.85]">8.000</b><span className="text-lg text-steel">Metri quadrati di articoli sportivi</span></div>
-          <div><b className="dp block text-[150px] leading-[0.85]">6</b><span className="text-lg text-steel">Punti vendita, dal kids allâ€™urban e al 210 Lounge</span></div>
+          <div><b className="dp block text-[150px] leading-[0.85]">6</b><span className="text-lg text-steel">Punti vendita, dal kids all’urban e al 210 Lounge</span></div>
         </div>
       </section>
 
-      {/* Negozi â€” sticky deck */}
+      {/* Negozi — sticky deck */}
       <section className="px-5 pt-8 pb-24 md:px-14">
         <h2 className="dp mb-16 text-[clamp(90px,13vw,190px)]">
           Vieni a<br />trovarci
@@ -77,7 +77,7 @@ export default function HomePage() {
         <StickyCards cards={stores} />
       </section>
 
-      {/* Eventi â€” entrata laterale Â±12vw */}
+      {/* Eventi — entrata laterale ±12vw */}
       <section className="grid md:grid-cols-2">
         <SlideIn direction="left" className="bg-pass text-lake">
           <a href="/eventi" className="flex h-full flex-col justify-between p-10 md:h-[560px] md:p-14">

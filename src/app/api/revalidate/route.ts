@@ -19,12 +19,13 @@ export async function POST(req: NextRequest) {
       return new Response("Missing _type", { status: 400 });
     }
 
+    // Webhook esterno: expire: 0 evita di servire contenuto stale dopo la pubblicazione.
     if (body._type === "event") {
-      revalidateTag("eventi", "max");
+      revalidateTag("eventi", { expire: 0 });
       revalidatePath("/eventi");
     }
     if (body._type === "promotion") {
-      revalidateTag("promozioni", "max");
+      revalidateTag("promozioni", { expire: 0 });
       revalidatePath("/promozioni");
     }
 
