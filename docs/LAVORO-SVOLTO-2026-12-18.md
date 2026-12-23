@@ -97,6 +97,29 @@ Checklist:
 
 Il webhook è **già configurato**, quindi non va rifatto.
 
+### Prossimi passi — immagini, pagine landing e coupon PDF
+
+- [ ] **Immagini al posto dei soli colori di sfondo**
+  Oggi molte sezioni usano solo un colore piatto (es. reparti e card negozi in Home, Hero, card Eventi e Promozioni, «Chi siamo»). Da decidere insieme:
+  - **Dove metterle per prima**: Hero, card Eventi/Promozioni, reparti della Home, card dei negozi.
+  - **Da dove arrivano**: caricate direttamente nello Studio (campo `immagine` con ritaglio/hotspot negli schemi Sanity) oppure file già pronti nella cartella `public/` del progetto.
+  - **Come mostrarle**: con il colore/tono attuale mantenuto come sfondo di riserva e per il contrasto del testo (eventuale velo scuro/chiaro sopra la foto), usando immagini ottimizzate (`next/image` / URL Sanity).
+  - **Formati e misure**: definire le proporzioni per card grandi e piccole, così le foto non tagliano i titoli.
+
+- [ ] **Pagine landing gestite da Sanity (es. pagine promozione / atterraggio dalla newsletter)**
+  Oggi le promozioni portano al sito vecchio `sportway.it` o alla pagina elenco. Da valutare insieme:
+  - Se ha senso creare un nuovo tipo di contenuto **«Pagina landing»** nello Studio (titolo, immagine, testi, pulsanti, eventuale promozione o evento collegato, indirizzo web `slug`).
+  - Una pagina dedicata per ogni promozione sarebbe più utile come **atterraggio dei link della newsletter** (il visitatore vede subito l'offerta, senza passare dal sito vecchio).
+  - Come realizzarla sul sito: una rotta dinamica che legge da Sanity in base all'indirizzo (es. `/promozioni/<nome-offerta>`), con aggiornamento automatico tramite webhook e senza bisogno di nuovi deploy.
+  - Chi può creare/pubblicare queste pagine (ruolo **Content Editor** da configurare in Sanity Manage) e quali campi sono obbligatori per evitare pagine vuote.
+
+- [ ] **Coupon PDF da scaricare**
+  Se si vuole provare a distribuire coupon scaricabili dalle promozioni, da chiarire prima:
+  - **Dove sta il PDF**: caricato nello Studio come «file» allegato alla promozione (asset Sanity), oppure un link a un PDF già ospitato altrove.
+  - **Come viene scaricato**: pulsante «Scarica coupon» nella card/pagina promozione, con download diretto dal link del file (o pagina di download che forza il salvataggio del PDF invece di aprirlo nel browser).
+  - **Regole e limiti**: dimensione massima dei file, eventuale scadenza legata alla data `Valida fino al` già presente, e se il coupon deve essere visibile a tutti o solo a chi ha ricevuto la newsletter.
+  - **Prova pratica**: caricare un PDF di test su una promozione di prova, verificare il download dal sito e poi rimuovere il test.
+
 ---
 
 ## 8. Link utili
