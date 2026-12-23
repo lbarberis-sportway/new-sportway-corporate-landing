@@ -327,6 +327,17 @@ export type AllSanitySchemaTypes =
   | Geopoint;
 
 // Source: ../src/sanity/lib/queries.ts
+// Variable: HOME_EVENTS_QUERY
+// Query: *[_type == "event"] | order(dateStart desc, ordine asc)[0...2]{    _id,    title,    label,    dateStart,    tono  }
+export type HOME_EVENTS_QUERY_RESULT = Array<{
+  _id: string;
+  title: string | null;
+  label: string | null;
+  dateStart: string | null;
+  tono: "accento" | "chiaro" | "scuro" | null;
+}>;
+
+// Source: ../src/sanity/lib/queries.ts
 // Variable: EVENTS_QUERY
 // Query: *[_type == "event" && featured == true] | order(ordine asc, dateStart desc)[0...3]{      _id,  title,  label,  dateStart,  dateEnd,  orario,  luogo,  posti,  ctaLabel,  url,  featured,  ordine,  tono  }
 export type EVENTS_QUERY_RESULT = Array<{
@@ -386,6 +397,7 @@ export type PROMOTIONS_QUERY_RESULT = Array<{
 // Query TypeMap
 declare global {
   interface SanityQueries {
+    '\n  *[_type == "event"] | order(dateStart desc, ordine asc)[0...2]{\n    _id,\n    title,\n    label,\n    dateStart,\n    tono\n  }\n': HOME_EVENTS_QUERY_RESULT;
     '\n  *[_type == "event" && featured == true] | order(ordine asc, dateStart desc)[0...3]{\n    \n  _id,\n  title,\n  label,\n  dateStart,\n  dateEnd,\n  orario,\n  luogo,\n  posti,\n  ctaLabel,\n  url,\n  featured,\n  ordine,\n  tono\n\n  }\n': EVENTS_QUERY_RESULT;
     '\n  *[_type == "event"] | order(dateStart desc)[0...20]{\n    \n  _id,\n  title,\n  label,\n  dateStart,\n  dateEnd,\n  orario,\n  luogo,\n  posti,\n  ctaLabel,\n  url,\n  featured,\n  ordine,\n  tono\n\n  }\n': CALENDAR_QUERY_RESULT;
     '\n  *[_type == "promotion"] | order(inEvidenza desc, validFrom desc)[0...20]{\n    _id,\n    title,\n    brand,\n    sconto,\n    validFrom,\n    validTo,\n    descrizione,\n    url,\n    inEvidenza,\n    categoria,\n    tono,\n    ordine\n  }\n': PROMOTIONS_QUERY_RESULT;

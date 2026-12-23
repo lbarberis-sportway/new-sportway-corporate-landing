@@ -5,6 +5,9 @@ import { WordReveal } from "@/components/motion/WordReveal";
 import { StickyCards, type StickyCard } from "@/components/motion/StickyCards";
 import { SlideIn } from "@/components/motion/SlideIn";
 import { negozi } from "@/content/negozi";
+import { sanityFetch } from "@/sanity/lib/fetch";
+import { HOME_EVENTS_QUERY } from "@/sanity/lib/queries";
+import { coloriTono } from "@/sanity/lib/mappe";
 
 const reparti: StageSlide[] = [
   { title: "Montagna", text: "Sci, alpinismo e freeride. Attrezzatura tecnica e sicurezza, con Ortovox.", bg: "#2F3A4B", fg: "#ffffff" },
@@ -35,7 +38,10 @@ const stores: StickyCard[] = [
   },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  // Ultimi 2 eventi per data: il tag "eventi" viene invalidato dal webhook Sanity.
+  const eventiHome = await sanityFetch({ query: HOME_EVENTS_QUERY, tags: ["eventi"] });
+
   return (
     <main>
       <Hero
@@ -77,27 +83,29 @@ export default function HomePage() {
         <StickyCards cards={stores} />
       </section>
 
-      {/* Eventi — entrata laterale ±12vw */}
-      <section className="grid md:grid-cols-2">
-        <SlideIn direction="left" className="bg-pass text-lake">
-          <a href="/eventi" className="flex h-full flex-col justify-between p-10 md:h-[560px] md:p-14">
-            <span className="text-[19px]">Evento con iscrizione</span>
-            <div>
-              <h3 className="dp text-[clamp(60px,8vw,112px)]">Ortovox<br />Worn to be<br />Alive</h3>
-              <p className="mt-6 text-[19px]">Riserva il tuo posto al tour.</p>
-            </div>
-          </a>
-        </SlideIn>
-        <SlideIn direction="right" className="bg-accent text-white">
-          <a href="/eventi" className="flex h-full flex-col justify-between p-10 md:h-[560px] md:p-14">
-            <span className="text-[19px]">Circuito 2026</span>
-            <div>
-              <h3 className="dp text-[clamp(60px,8vw,112px)]">Head<br />Sportway<br />Tennis Tour</h3>
-              <p className="mt-6 text-[19px]">Scopri date e regolamento.</p>
-            </div>
-          </a>
-        </SlideIn>
-      </section>
+      {/* Eventi — ultimi 2 per data, entrata laterale ±12vw */}
+      {eventiHome.length > 0 && (
+        <section className="grid md:grid-cols-2">
+          {eventiHome.map((e, i) => {
+            const { bg, fg } = coloriTono(e.tono);
+            return (
+              <SlideIn
+                key={e._id}
+                direction={i % 2 === 0 ? "left" : "right"}
+                style={{ backgroundColor: bg, color: fg }}
+              >
+                <a href="/eventi" className="flex h-full flex-col justify-between p-10 md:h-[560px] md:p-14">
+                  <span className="text-[19px]">{e.label || "Evento"}</span>
+                  <div>
+                    <h3 className="dp text-[clamp(60px,8vw,112px)]">{e.title ?? "Evento"}</h3>
+                    <p className="mt-6 text-[19px]">Scopri date e regolamento.</p>
+                  </div>
+                </a>
+              </SlideIn>
+            );
+          })}
+        </section>
+      )}
 
       {/* Newsletter */}
       <section className="grid items-end gap-16 px-5 py-32 md:grid-cols-2 md:px-14">

@@ -16,6 +16,16 @@ const eventFields = /* groq */ `
   tono
 `;
 
+export const HOME_EVENTS_QUERY = defineQuery(/* groq */ `
+  *[_type == "event"] | order(dateStart desc, ordine asc)[0...2]{
+    _id,
+    title,
+    label,
+    dateStart,
+    tono
+  }
+`);
+
 export const EVENTS_QUERY = defineQuery(/* groq */ `
   *[_type == "event" && featured == true] | order(ordine asc, dateStart desc)[0...3]{
     ${eventFields}
