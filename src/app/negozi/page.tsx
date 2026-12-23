@@ -19,7 +19,7 @@ export default function NegoziPage() {
         description="Sei punti vendita tra Piemonte e Novarese. Scegli quello più vicino a te."
       />
 
-      <section className="px-5 py-[110px] pb-30 md:px-14">
+      <section className="px-5 py-20 md:px-14 md:py-[110px] md:pb-30">
         <StoreCards negozi={negozi} layout="full" />
       </section>
 

@@ -18,8 +18,8 @@ export default function ServiziPage() {
         description="Oltre ai prodotti, i servizi completi per lo sport in negozio e online. Scegli quello che fa per te."
       />
 
-      <section className="px-5 py-[110px] pb-32 md:px-14">
-        <h2 className="dp mb-10 text-[clamp(70px,9vw,130px)]">Scegli un servizio</h2>
+      <section className="px-5 py-20 md:px-14 md:py-[110px] md:pb-32">
+        <h2 className="dp mb-8 text-[clamp(44px,10vw,130px)] md:mb-10 md:text-[clamp(70px,9vw,130px)]">Scegli un servizio</h2>
         <ServiceAccordion />
       </section>
 

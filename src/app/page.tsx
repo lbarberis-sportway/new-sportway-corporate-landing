@@ -63,21 +63,21 @@ export default async function HomePage() {
       <StagePinned slides={reparti} label="I reparti Sportway" id="reparti" />
 
       {/* Staff — reveal parola per parola */}
-      <section className="px-5 pt-44 pb-36 md:px-14">
+      <section className="px-5 pt-28 pb-24 md:px-14 md:pt-44 md:pb-36">
         <WordReveal
           text="Lo staff pratica gli sport che vende. Per questo sa consigliarti l’attrezzatura giusta, dalla prima uscita alla centesima."
-          className="max-w-[1120px] text-[clamp(40px,5.4vw,76px)] font-semibold leading-[1.08] [letter-spacing:-0.025em]"
+          className="max-w-[1120px] text-[clamp(32px,6.5vw,76px)] font-semibold leading-[1.08] [letter-spacing:-0.025em] md:text-[clamp(40px,5.4vw,76px)]"
         />
-        <div className="mt-28 grid gap-10 border-t-[1.5px] border-lake pt-9 md:grid-cols-3">
-          <div><b className="dp block text-9xl md:text-[150px]">3</b></div>
-          <div><b className="dp block text-[150px] leading-[0.85]">8.000</b><span className="text-lg text-steel">Metri quadrati di articoli sportivi</span></div>
-          <div><b className="dp block text-[150px] leading-[0.85]">6</b><span className="text-lg text-steel">Punti vendita, dal kids all’urban e al 210 Lounge</span></div>
+        <div className="mt-20 grid gap-10 border-t-[1.5px] border-lake pt-9 md:mt-28 md:grid-cols-3">
+          <div><b className="dp block text-[clamp(88px,20vw,150px)] leading-[0.85] md:text-[150px]">3</b></div>
+          <div><b className="dp block text-[clamp(88px,20vw,150px)] leading-[0.85] md:text-[150px]">8.000</b><span className="text-base text-steel md:text-lg">Metri quadrati di articoli sportivi</span></div>
+          <div><b className="dp block text-[clamp(88px,20vw,150px)] leading-[0.85] md:text-[150px]">6</b><span className="text-base text-steel md:text-lg">Punti vendita, dal kids all’urban e al 210 Lounge</span></div>
         </div>
       </section>
 
       {/* Negozi — sticky deck */}
-      <section className="px-5 pt-8 pb-24 md:px-14">
-        <h2 className="dp mb-16 text-[clamp(90px,13vw,190px)]">
+      <section className="px-5 pt-8 pb-20 md:px-14 md:pb-24">
+        <h2 className="dp mb-12 text-[clamp(56px,14vw,190px)] md:mb-16 md:text-[clamp(90px,13vw,190px)]">
           Vieni a<br />trovarci
         </h2>
         <StickyCards cards={stores} />
@@ -94,11 +94,11 @@ export default async function HomePage() {
                 direction={i % 2 === 0 ? "left" : "right"}
                 style={{ backgroundColor: bg, color: fg }}
               >
-                <a href="/eventi" className="flex h-full flex-col justify-between p-10 md:h-[560px] md:p-14">
-                  <span className="text-[19px]">{e.label || "Evento"}</span>
+                <a href="/eventi" className="flex h-full flex-col justify-between p-7 md:h-[560px] md:p-14">
+                  <span className="text-[17px] md:text-[19px]">{e.label || "Evento"}</span>
                   <div>
-                    <h3 className="dp text-[clamp(60px,8vw,112px)]">{e.title ?? "Evento"}</h3>
-                    <p className="mt-6 text-[19px]">Scopri date e regolamento.</p>
+                    <h3 className="dp text-[clamp(40px,9vw,112px)] md:text-[clamp(60px,8vw,112px)]">{e.title ?? "Evento"}</h3>
+                    <p className="mt-5 text-[17px] md:mt-6 md:text-[19px]">Scopri date e regolamento.</p>
                   </div>
                 </a>
               </SlideIn>
@@ -108,8 +108,8 @@ export default async function HomePage() {
       )}
 
       {/* Newsletter */}
-      <section className="grid items-end gap-16 px-5 py-32 md:grid-cols-2 md:px-14">
-        <h2 className="dp text-[clamp(70px,9vw,128px)]">Promozioni ed eventi, prima degli altri.</h2>
+      <section className="grid items-end gap-10 px-5 py-20 md:grid-cols-2 md:gap-16 md:px-14 md:py-32">
+        <h2 className="dp text-[clamp(44px,10vw,128px)] md:text-[clamp(70px,9vw,128px)]">Promozioni ed eventi, prima degli altri.</h2>
         <div>
           <label htmlFor="em" className="mb-2.5 block font-semibold">Indirizzo email</label>
           <div className="flex flex-wrap gap-3">
@@ -117,7 +117,7 @@ export default async function HomePage() {
               id="em"
               type="email"
               placeholder="nome@email.it"
-              className="min-h-13 min-w-52 flex-1 rounded-xl border-[1.5px] border-lake bg-white px-4.5 text-base text-lake"
+              className="min-h-13 min-w-0 flex-1 rounded-xl border-[1.5px] border-lake bg-white px-4.5 text-base text-lake"
             />
             <Button>Iscriviti</Button>
           </div>

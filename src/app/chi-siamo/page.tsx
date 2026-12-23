@@ -75,35 +75,35 @@ export default function ChiSiamoPage() {
       <StagePinned
         slides={paroleChiave}
         label="Tre parole chiave"
-        height="h-[280vh]"
+        height="h-[220vh] md:h-[280vh]"
       />
 
       {/* Frase + numeri */}
-      <section className="px-5 pt-44 pb-32 md:px-14">
+      <section className="px-5 pt-28 pb-24 md:px-14 md:pt-44 md:pb-32">
         <WordReveal
           text="Qualità del servizio, professionalità del personale ed emozionalità dell’ambiente: i tre punti di forza di Sportway, sempre al servizio del cliente."
-          className="max-w-[1120px] text-[clamp(40px,5.4vw,76px)] font-semibold leading-[1.08] [letter-spacing:-0.025em]"
+          className="max-w-[1120px] text-[clamp(32px,6.5vw,76px)] font-semibold leading-[1.08] [letter-spacing:-0.025em] md:text-[clamp(40px,5.4vw,76px)]"
         />
-        <div className="mt-28 grid gap-10 border-t-[1.5px] border-lake pt-9 md:grid-cols-3">
-          <div><b className="dp block text-[150px] leading-[0.85]">1997</b><span className="text-lg text-steel">Sul territorio piemontese, azienda 100% piemontese</span></div>
-          <div><b className="dp block text-[150px] leading-[0.85]">3</b><span className="text-lg text-steel">Megastore a Gravellona Toce e Novara</span></div>
-          <div><b className="dp block text-[150px] leading-[0.85]">8.000</b><span className="text-lg text-steel">Più di 8.000 metri quadrati di articoli sportivi</span></div>
+        <div className="mt-20 grid gap-10 border-t-[1.5px] border-lake pt-9 md:mt-28 md:grid-cols-3">
+          <div><b className="dp block text-[clamp(88px,20vw,150px)] leading-[0.85] md:text-[150px]">1997</b><span className="text-base text-steel md:text-lg">Sul territorio piemontese, azienda 100% piemontese</span></div>
+          <div><b className="dp block text-[clamp(88px,20vw,150px)] leading-[0.85] md:text-[150px]">3</b><span className="text-base text-steel md:text-lg">Megastore a Gravellona Toce e Novara</span></div>
+          <div><b className="dp block text-[clamp(88px,20vw,150px)] leading-[0.85] md:text-[150px]">8.000</b><span className="text-base text-steel md:text-lg">Più di 8.000 metri quadrati di articoli sportivi</span></div>
         </div>
       </section>
 
       {/* La nostra strada — timeline */}
-      <section className="px-5 pb-32 md:px-14">
-        <h2 className="dp mb-14 text-[clamp(80px,11vw,160px)]">La nostra<br />strada</h2>
+      <section className="px-5 pb-24 md:px-14 md:pb-32">
+        <h2 className="dp mb-12 text-[clamp(56px,14vw,160px)] md:mb-14 md:text-[clamp(80px,11vw,160px)]">La nostra<br />strada</h2>
         <div>
           {strada.map((s, i) => (
             <SlideIn
               key={s.title}
               direction="left"
-              className={`grid items-baseline gap-8 border-t-2 border-lake py-7 md:grid-cols-[240px_1fr_1fr] ${i === strada.length - 1 ? "border-b-2" : ""}`}
+              className={`grid items-baseline gap-4 border-t-2 border-lake py-6 md:gap-8 md:py-7 md:grid-cols-[240px_1fr_1fr] ${i === strada.length - 1 ? "border-b-2" : ""}`}
             >
-              <span className="dp text-[clamp(28px,3vw,44px)] text-accent">{s.tag}</span>
-              <h3 className="dp text-[clamp(40px,4.2vw,60px)]">{s.title}</h3>
-              <p className="text-[19px] leading-[1.45]">{s.text}</p>
+              <span className="dp text-[clamp(24px,6vw,44px)] text-accent md:text-[clamp(28px,3vw,44px)]">{s.tag}</span>
+              <h3 className="dp text-[clamp(32px,7vw,60px)] md:text-[clamp(40px,4.2vw,60px)]">{s.title}</h3>
+              <p className="text-[17px] leading-[1.45] md:text-[19px]">{s.text}</p>
             </SlideIn>
           ))}
         </div>

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
@@ -23,6 +23,12 @@ export const metadata: Metadata = {
   },
   description:
     "Oltre 8.000 metri quadrati tra Piemonte e Novarese, dalla prima uscita alla gara.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#ED1C24",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

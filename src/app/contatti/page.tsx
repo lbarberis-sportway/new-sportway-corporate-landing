@@ -25,21 +25,21 @@ export default function ContattiPage() {
         description="Scrivici, passa in negozio o chiamaci: siamo qui per aiutarti."
       />
 
-      <section className="px-5 py-[110px] pb-32 md:px-14">
-        <div className="grid items-start gap-14 md:grid-cols-[minmax(0,480px)_minmax(0,1fr)]">
+      <section className="px-5 py-20 md:px-14 md:py-[110px] md:pb-32">
+        <div className="grid items-start gap-10 md:grid-cols-[minmax(0,480px)_minmax(0,1fr)] md:gap-14">
           <div className="md:sticky md:top-10">
-            <h2 className="dp mb-8 text-[clamp(60px,8vw,110px)]">Scrivici.</h2>
+            <h2 className="dp mb-8 text-[clamp(48px,11vw,110px)] md:text-[clamp(60px,8vw,110px)]">Scrivici.</h2>
             <ContactForm />
           </div>
           <div>
-            <h2 className="dp mb-10 text-[clamp(48px,6vw,96px)]">Passa in negozio</h2>
-            <StoreCards negozi={negozi} layout="card" className="mb-24" />
+            <h2 className="dp mb-10 text-[clamp(40px,9vw,96px)] md:text-[clamp(48px,6vw,96px)]">Passa in negozio</h2>
+            <StoreCards negozi={negozi} layout="card" className="mb-16 md:mb-24" />
             <div className="grid gap-10">
               {recapiti.map((r) => (
                 <div key={r.via}>
-                  <b className="dp mb-3 block text-[clamp(64px,8vw,120px)] leading-[0.85]">{r.via}</b>
+                  <b className="dp mb-3 block text-[clamp(44px,10vw,120px)] leading-[0.85] md:text-[clamp(64px,8vw,120px)]">{r.via}</b>
                   {r.d.map((line) => (
-                    <p key={line} className="m-0 text-[21px] leading-[1.45]">
+                    <p key={line} className="m-0 text-[18px] leading-[1.45] md:text-[21px]">
                       {line}
                     </p>
                   ))}

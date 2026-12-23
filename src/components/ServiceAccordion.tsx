@@ -34,11 +34,12 @@ export function ServiceAccordion() {
               return (
                 <button
                   key={s.label}
+                  id={s.label.toLowerCase().replace(/\s+/g, "-")}
                   type="button"
                   onClick={() => setSelected(i)}
                   aria-expanded={active}
                   className={cn(
-                    "flex w-full items-center justify-between gap-4 border-b-[1.5px] border-lake py-3.5 text-left transition-[color,padding] duration-200 hover:text-accent hover:pl-3.5 dp text-[clamp(28px,4.2vw,60px)] leading-[0.95]",
+                    "flex w-full items-center justify-between gap-3 border-b-[1.5px] border-lake py-3.5 text-left transition-[color,padding] duration-200 hover:text-accent hover:pl-3.5 dp text-[clamp(22px,6vw,60px)] leading-[0.95] md:gap-4 md:text-[clamp(28px,4.2vw,60px)]",
                     active && "text-accent pl-5",
                   )}
                 >
@@ -61,9 +62,10 @@ export function ServiceAccordion() {
         ))}
       </div>
 
+      {/* Su mobile la card di dettaglio compare sopra la lista, subito dopo la tap */}
       <div
         className={cn(
-          "mt-10 md:sticky md:top-10 md:order-last md:mt-0 md:h-[640px]",
+          "order-first mt-8 mb-6 md:sticky md:top-10 md:order-last md:mt-0 md:mb-0 md:h-[640px]",
         )}
         aria-live="polite"
       >
@@ -80,15 +82,15 @@ export function ServiceAccordion() {
                 exit={reduced ? undefined : { opacity: 0, y: -12 }}
                 transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
                 className={cn(
-                  "flex flex-col justify-between gap-7 md:h-[640px] rounded-[28px] p-7 md:p-12",
+                  "flex flex-col justify-between gap-6 rounded-[28px] p-7 md:h-[640px] md:gap-7 md:p-12",
                   color.bg === "#ffffff" && "shadow-[inset_0_0_0_1.5px_#1E2735]",
                 )}
                 style={{ backgroundColor: color.bg, color: color.fg }}
               >
                 <div>
-                  <span className="text-[18px]">{s.tag}</span>
-                  <h3 className="dp my-5 mb-6 text-[clamp(70px,7vw,104px)]">{s.title}</h3>
-                  <p className="max-w-[520px] text-[19px] leading-[1.45]">{s.desc}</p>
+                  <span className="text-[16px] md:text-[18px]">{s.tag}</span>
+                  <h3 className="dp my-4 mb-5 text-[clamp(44px,10vw,104px)] md:my-5 md:mb-6 md:text-[clamp(70px,7vw,104px)]">{s.title}</h3>
+                  <p className="max-w-[520px] text-[17px] leading-[1.45] md:text-[19px]">{s.desc}</p>
                 </div>
                 <div>
                   <div className="mb-7 grid gap-6 text-base leading-[1.45] md:grid-cols-2">

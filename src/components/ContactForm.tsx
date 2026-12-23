@@ -36,7 +36,7 @@ export function ContactForm({ className }: { className?: string }) {
   };
 
   const inputCls =
-    "w-full rounded-[14px] bg-transparent py-4 text-[19px] outline-none placeholder:text-steel shadow-[inset_0_-1.5px_0_#4B5A72] focus:shadow-[inset_0_-2.5px_0_#ED1C24] transition-shadow";
+    "w-full rounded-[14px] bg-transparent py-4 text-[17px] outline-none placeholder:text-steel shadow-[inset_0_-1.5px_0_#4B5A72] focus:shadow-[inset_0_-2.5px_0_#ED1C24] transition-shadow md:text-[19px]";
 
   return (
     <form

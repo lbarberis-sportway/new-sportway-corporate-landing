@@ -21,12 +21,12 @@ export function StoreCards({
         <article
           key={n.id}
           id={n.id}
-          className={cn(n.bg, layout === "card" && "mb-10 rounded-[28px]", "flex min-h-[420px] flex-col justify-between p-7 md:p-13")}
+          className={cn(n.bg, layout === "card" && "mb-10 rounded-[28px]", "flex min-h-[360px] flex-col justify-between p-7 md:min-h-[420px] md:p-13")}
         >
-          <span className="text-[19px]">{n.label}</span>
+          <span className="text-[17px] md:text-[19px]">{n.label}</span>
           <div>
-            <h2 className="dp mb-11 mt-6 text-[clamp(70px,8vw,112px)]">{n.name}</h2>
-            <div className="grid gap-7 text-[17px] leading-[1.45] md:grid-cols-3">
+            <h2 className="dp mb-8 mt-6 text-[clamp(36px,10vw,112px)] md:mb-11 md:text-[clamp(70px,8vw,112px)]">{n.name}</h2>
+            <div className="grid gap-5 text-[16px] leading-[1.45] md:grid-cols-3 md:gap-7 md:text-[17px]">
               <div>
                 <b className="mb-2 block">Indirizzo</b>
                 {n.indirizzo.map((line) => (

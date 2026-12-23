@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { useRef } from "react";
+import { useDesktop } from "@/lib/useDesktop";
 
 export type StageSlide = {
   title: string;
@@ -62,7 +63,7 @@ function Slide({
       }}
       className="absolute inset-0 flex flex-col justify-center overflow-hidden px-5 py-24 md:px-14"
     >
-      <motion.h2 style={{ x }} className="dp text-[clamp(64px,11vw,160px)]">
+      <motion.h2 style={{ x }} className="dp text-[clamp(64px,11vw,160px)] md:text-[clamp(70px,11vw,160px)]">
         {slide.title}
       </motion.h2>
       <p className="mt-7 max-w-[520px] text-[clamp(19px,2vw,24px)] leading-[1.35]">{slide.text}</p>
@@ -84,23 +85,31 @@ export function StagePinned({
 }) {
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
+  const desktop = useDesktop();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end end"],
   });
   const { w } = computeGeometry(slides.length);
 
-  if (reduced || slides.length === 0) {
+  // Su mobile (e con reduced motion) le slide si leggono in sequenza verticale:
+  // nessun pinned scroll e nessun crossfade che nasconde il contenuto.
+  if (reduced || !desktop || slides.length === 0) {
     return (
       <section id={id} aria-label={label ?? "Sezione"}>
+        {label && (
+          <p className="bg-lake px-5 pt-6 pb-1 text-[15px] font-medium text-white md:hidden">
+            {label}
+          </p>
+        )}
         {slides.map((r) => (
           <div
             key={r.title}
             style={{ backgroundColor: r.bg, color: r.fg }}
-            className="px-5 py-36 md:px-14"
+            className="px-5 py-20 md:px-14 md:py-36"
           >
-            <h2 className="dp text-[clamp(64px,11vw,160px)]">{r.title}</h2>
-            <p className="mt-7 max-w-[520px] text-[clamp(19px,2vw,24px)] leading-[1.35]">{r.text}</p>
+            <h2 className="dp text-[clamp(46px,11vw,160px)] md:text-[clamp(64px,11vw,160px)]">{r.title}</h2>
+            <p className="mt-6 max-w-[520px] text-[clamp(17px,2vw,24px)] leading-[1.4] md:mt-7 md:text-[clamp(19px,2vw,24px)] md:leading-[1.35]">{r.text}</p>
           </div>
         ))}
       </section>
@@ -109,7 +118,7 @@ export function StagePinned({
 
   return (
     <section ref={ref} id={id} aria-label={label ?? "Sezione"} className={`relative ${height}`}>
-      <div className="sticky top-0 h-screen overflow-hidden">
+      <div className="sticky top-0 h-dvh overflow-hidden">
         {label && (
           <p className="absolute top-24 left-5 z-10 m-0 text-[17px] font-medium text-white mix-blend-difference md:left-14">
             {label}

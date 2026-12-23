@@ -13,11 +13,11 @@ const menu = [
 
 export function Footer() {
   return (
-    <footer className="bg-accent px-5 pt-24 pb-9 text-white md:px-14">
+    <footer className="bg-accent px-5 pt-16 pb-9 text-white md:px-14 md:pt-24">
       <Container pad={false}>
         <div
           aria-hidden
-          className="dp mb-10 text-[clamp(110px,26vw,380px)] text-transparent"
+          className="dp mb-10 text-[clamp(64px,18vw,380px)] text-transparent md:text-[clamp(110px,26vw,380px)]"
           style={{ WebkitTextStroke: "1.5px #7D8BA0" }}
         >
           Sportway

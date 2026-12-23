@@ -31,16 +31,16 @@ export function Hero({ title, description, actions }: HeroProps) {
   return (
     <header
       ref={ref}
-      className="relative h-[560px] overflow-hidden bg-accent text-white md:h-[840px]"
+      className="relative h-[540px] overflow-hidden bg-accent text-white md:h-[840px]"
     >
       <motion.div style={topoStyle} className="absolute -top-[5%] left-[-5%] h-[110%] w-[110%]">
         <TopoLines className="h-full w-full [&_path]:stroke-[#3A4659] [&_path]:fill-none [&_path]:stroke-[1.3px]" />
       </motion.div>
       <motion.div
         style={contentStyle}
-        className="absolute inset-x-5 bottom-16 flex flex-wrap items-end justify-between gap-10 md:inset-x-14"
+        className="absolute inset-x-5 bottom-12 flex flex-col items-start gap-6 md:inset-x-14 md:bottom-16 md:flex-row md:flex-wrap md:items-end md:justify-between md:gap-10"
       >
-        <h1 className="dp text-[clamp(110px,19vw,270px)]">
+        <h1 className="dp text-[clamp(68px,18vw,270px)] md:text-[clamp(110px,19vw,270px)]">
           {title.map((line) => (
             <span key={line} className="block">
               {line}
@@ -48,9 +48,9 @@ export function Hero({ title, description, actions }: HeroProps) {
           ))}
         </h1>
         {(description || actions) && (
-          <div className="max-w-[380px] pb-2.5">
+          <div className="w-full max-w-[380px] pb-2.5 md:w-auto">
             {description && (
-              <p className="mb-7 max-w-[360px] text-[21px] leading-[1.4] text-pass">
+              <p className="mb-6 max-w-[360px] text-[17px] leading-[1.4] text-pass md:mb-7 md:text-[21px]">
                 {description}
               </p>
             )}

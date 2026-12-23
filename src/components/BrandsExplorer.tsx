@@ -29,7 +29,7 @@ export function BrandsExplorer() {
   };
 
   return (
-    <div className="grid items-start gap-14 md:grid-cols-[360px_minmax(0,1fr)]">
+    <div className="grid items-start gap-8 md:grid-cols-[360px_minmax(0,1fr)] md:gap-14">
       <nav aria-label="Reparti" className="hidden md:block">
         <ul className="sticky top-12 list-none p-0">
           {categorieMarchi.map((c) => (
@@ -61,19 +61,19 @@ export function BrandsExplorer() {
               onToggle={(e) => {
                 setOpen((e.currentTarget as HTMLDetailsElement).open ? c.slug : null);
               }}
-              className="group scroll-mt-36 border-t-2 border-lake last:border-b-2"
+              className="group scroll-mt-24 border-t-2 border-lake last:border-b-2 md:scroll-mt-36"
             >
-              <summary className="flex cursor-pointer list-none flex-wrap items-center gap-5 py-6 transition-colors group-open:text-accent hover:text-accent [&::-webkit-details-marker]:hidden">
-                <h2 className="dp text-[clamp(44px,5vw,72px)]">{c.name}</h2>
-                <span className="text-[16px] text-steel">{c.brands.length} marchi</span>
+              <summary className="flex cursor-pointer list-none flex-wrap items-center gap-3 py-5 transition-colors group-open:text-accent hover:text-accent md:gap-5 md:py-6 [&::-webkit-details-marker]:hidden">
+                <h2 className="dp text-[clamp(32px,7vw,72px)] md:text-[clamp(44px,5vw,72px)]">{c.name}</h2>
+                <span className="text-[15px] text-steel md:text-[16px]">{c.brands.length} marchi</span>
                 <b
                   aria-hidden
-                  className="relative ml-auto h-12 w-12 flex-none rounded-full shadow-[inset_0_0_0_2px_currentColor]"
+                  className="relative ml-auto h-10 w-10 flex-none rounded-full shadow-[inset_0_0_0_2px_currentColor] md:h-12 md:w-12"
                 >
-                  <span className="absolute inset-x-[14px] top-1/2 h-0.5 -translate-y-1/2 bg-current" />
+                  <span className="absolute inset-x-[10px] md:inset-x-[14px] top-1/2 h-0.5 -translate-y-1/2 bg-current" />
                   <span
                     className={cn(
-                      "absolute inset-x-[14px] top-1/2 h-0.5 -translate-y-1/2 bg-current transition-transform duration-300",
+                      "absolute inset-x-[10px] md:inset-x-[14px] top-1/2 h-0.5 -translate-y-1/2 bg-current transition-transform duration-300",
                       isOpen ? "rotate-0" : "rotate-90",
                     )}
                   />
@@ -88,14 +88,14 @@ export function BrandsExplorer() {
                 className="pb-14 pt-1"
               >
                 <motion.p
-                  className="m-0 text-[clamp(30px,3.2vw,44px)] font-extrabold uppercase leading-[1.12] tracking-tight"
+                  className="m-0 break-words text-[clamp(18px,4.5vw,44px)] font-extrabold uppercase leading-[1.25] tracking-tight md:text-[clamp(30px,3.2vw,44px)] md:leading-[1.12]"
                   style={{ fontFamily: "var(--font-display)" }}
                 >
                   {c.brands.map((b, i) => (
                     <motion.span
                       key={b}
                       variants={item}
-                      className="cursor-default transition-colors hover:text-accent"
+                      className="inline-block max-w-full cursor-default break-words transition-colors hover:text-accent"
                     >
                       {b}
                       {i < c.brands.length - 1 && <i className="mx-[0.18em] not-italic font-medium text-accent">/</i>}

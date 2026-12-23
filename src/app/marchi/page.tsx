@@ -30,7 +30,7 @@ export default function MarchiPage() {
         bottomStroke="#9AA6B8"
       />
 
-      <section className="px-5 py-24 md:px-14">
+      <section className="px-5 py-16 md:px-14 md:py-24">
         <BrandsExplorer />
       </section>
 
